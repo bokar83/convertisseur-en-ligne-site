@@ -1,0 +1,52 @@
+import { ConverterConfig } from '@/lib/types'
+
+const toKg: Record<string, number> = {
+  kg: 1,
+  g:  0.001,
+  mg: 0.000001,
+  lb: 0.453592,
+  oz: 0.0283495,
+  t:  1000,
+}
+
+export const weightConfig: ConverterConfig = {
+  slug: 'weight-converter',
+  category: 'weight',
+  nameEn: 'Weight Converter',
+  nameFr: 'Convertisseur de Poids',
+  descriptionEn: 'Convert between kilograms, pounds, ounces, grams, and more.',
+  descriptionFr: 'Convertissez entre kilogrammes, livres, onces, grammes et plus.',
+  units: [
+    { code: 'kg', labelEn: 'Kilogram',   labelFr: 'Kilogramme' },
+    { code: 'g',  labelEn: 'Gram',       labelFr: 'Gramme' },
+    { code: 'mg', labelEn: 'Milligram',  labelFr: 'Milligramme' },
+    { code: 'lb', labelEn: 'Pound',      labelFr: 'Livre' },
+    { code: 'oz', labelEn: 'Ounce',      labelFr: 'Once' },
+    { code: 't',  labelEn: 'Metric Ton', labelFr: 'Tonne' },
+  ],
+  defaultFrom: 'kg',
+  defaultTo: 'lb',
+  convert: (value, from, to) => value * toKg[from] / toKg[to],
+  popularLinks: [
+    { fromCode: 'kg', toCode: 'lb', labelEn: 'kg to lbs',        labelFr: 'kg en livres' },
+    { fromCode: 'lb', toCode: 'kg', labelEn: 'lbs to kg',        labelFr: 'livres en kg' },
+    { fromCode: 'g',  toCode: 'oz', labelEn: 'grams to ounces',  labelFr: 'grammes en onces' },
+    { fromCode: 'oz', toCode: 'g',  labelEn: 'ounces to grams',  labelFr: 'onces en grammes' },
+    { fromCode: 'lb', toCode: 'oz', labelEn: 'pounds to ounces', labelFr: 'livres en onces' },
+    { fromCode: 'oz', toCode: 'lb', labelEn: 'ounces to pounds', labelFr: 'onces en livres' },
+    { fromCode: 'kg', toCode: 'g',  labelEn: 'kg to grams',      labelFr: 'kg en grammes' },
+    { fromCode: 'g',  toCode: 'kg', labelEn: 'grams to kg',      labelFr: 'grammes en kg' },
+    { fromCode: 't',  toCode: 'kg', labelEn: 'tons to kg',       labelFr: 'tonnes en kg' },
+    { fromCode: 'kg', toCode: 't',  labelEn: 'kg to tons',       labelFr: 'kg en tonnes' },
+    { fromCode: 'lb', toCode: 'g',  labelEn: 'pounds to grams',  labelFr: 'livres en grammes' },
+    { fromCode: 'g',  toCode: 'lb', labelEn: 'grams to pounds',  labelFr: 'grammes en livres' },
+    { fromCode: 'kg', toCode: 'oz', labelEn: 'kg to ounces',     labelFr: 'kg en onces' },
+    { fromCode: 'oz', toCode: 'kg', labelEn: 'ounces to kg',     labelFr: 'onces en kg' },
+    { fromCode: 't',  toCode: 'lb', labelEn: 'tons to pounds',   labelFr: 'tonnes en livres' },
+    { fromCode: 'lb', toCode: 't',  labelEn: 'pounds to tons',   labelFr: 'livres en tonnes' },
+    { fromCode: 'mg', toCode: 'g',  labelEn: 'mg to grams',      labelFr: 'mg en grammes' },
+    { fromCode: 'g',  toCode: 'mg', labelEn: 'grams to mg',      labelFr: 'grammes en mg' },
+    { fromCode: 'kg', toCode: 'mg', labelEn: 'kg to mg',         labelFr: 'kg en mg' },
+    { fromCode: 'mg', toCode: 'kg', labelEn: 'mg to kg',         labelFr: 'mg en kg' },
+  ],
+}

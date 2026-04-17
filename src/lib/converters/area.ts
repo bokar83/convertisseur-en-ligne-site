@@ -1,0 +1,52 @@
+import { ConverterConfig } from '@/lib/types'
+
+const toSqMeters: Record<string, number> = {
+  m2:   1,
+  km2:  1_000_000,
+  cm2:  0.0001,
+  ft2:  0.092903,
+  acre: 4046.86,
+  ha:   10_000,
+}
+
+export const areaConfig: ConverterConfig = {
+  slug: 'area-converter',
+  category: 'area',
+  nameEn: 'Area Converter',
+  nameFr: 'Convertisseur de Surface',
+  descriptionEn: 'Convert between square meters, acres, hectares, square feet, and more.',
+  descriptionFr: 'Convertissez entre mètres carrés, acres, hectares, pieds carrés et plus.',
+  units: [
+    { code: 'm2',   labelEn: 'Square Meter',      labelFr: 'Mètre Carré' },
+    { code: 'km2',  labelEn: 'Square Kilometer',  labelFr: 'Kilomètre Carré' },
+    { code: 'cm2',  labelEn: 'Square Centimeter', labelFr: 'Centimètre Carré' },
+    { code: 'ft2',  labelEn: 'Square Foot',       labelFr: 'Pied Carré' },
+    { code: 'acre', labelEn: 'Acre',              labelFr: 'Acre' },
+    { code: 'ha',   labelEn: 'Hectare',           labelFr: 'Hectare' },
+  ],
+  defaultFrom: 'm2',
+  defaultTo: 'ft2',
+  convert: (value, from, to) => value * toSqMeters[from] / toSqMeters[to],
+  popularLinks: [
+    { fromCode: 'acre', toCode: 'm2',   labelEn: 'acres to sq meters',    labelFr: 'acres en m²' },
+    { fromCode: 'm2',   toCode: 'acre', labelEn: 'sq meters to acres',    labelFr: 'm² en acres' },
+    { fromCode: 'ha',   toCode: 'acre', labelEn: 'hectares to acres',     labelFr: 'hectares en acres' },
+    { fromCode: 'acre', toCode: 'ha',   labelEn: 'acres to hectares',     labelFr: 'acres en hectares' },
+    { fromCode: 'm2',   toCode: 'ft2',  labelEn: 'sq meters to sq feet',  labelFr: 'm² en pieds²' },
+    { fromCode: 'ft2',  toCode: 'm2',   labelEn: 'sq feet to sq meters',  labelFr: 'pieds² en m²' },
+    { fromCode: 'km2',  toCode: 'm2',   labelEn: 'sq km to sq meters',    labelFr: 'km² en m²' },
+    { fromCode: 'm2',   toCode: 'km2',  labelEn: 'sq meters to sq km',    labelFr: 'm² en km²' },
+    { fromCode: 'ha',   toCode: 'm2',   labelEn: 'hectares to sq meters', labelFr: 'hectares en m²' },
+    { fromCode: 'm2',   toCode: 'ha',   labelEn: 'sq meters to hectares', labelFr: 'm² en hectares' },
+    { fromCode: 'acre', toCode: 'ft2',  labelEn: 'acres to sq feet',      labelFr: 'acres en pieds²' },
+    { fromCode: 'ft2',  toCode: 'acre', labelEn: 'sq feet to acres',      labelFr: 'pieds² en acres' },
+    { fromCode: 'km2',  toCode: 'ha',   labelEn: 'sq km to hectares',     labelFr: 'km² en hectares' },
+    { fromCode: 'ha',   toCode: 'km2',  labelEn: 'hectares to sq km',     labelFr: 'hectares en km²' },
+    { fromCode: 'cm2',  toCode: 'm2',   labelEn: 'sq cm to sq meters',    labelFr: 'cm² en m²' },
+    { fromCode: 'm2',   toCode: 'cm2',  labelEn: 'sq meters to sq cm',    labelFr: 'm² en cm²' },
+    { fromCode: 'ft2',  toCode: 'km2',  labelEn: 'sq feet to sq km',      labelFr: 'pieds² en km²' },
+    { fromCode: 'km2',  toCode: 'ft2',  labelEn: 'sq km to sq feet',      labelFr: 'km² en pieds²' },
+    { fromCode: 'acre', toCode: 'km2',  labelEn: 'acres to sq km',        labelFr: 'acres en km²' },
+    { fromCode: 'km2',  toCode: 'acre', labelEn: 'sq km to acres',        labelFr: 'km² en acres' },
+  ],
+}

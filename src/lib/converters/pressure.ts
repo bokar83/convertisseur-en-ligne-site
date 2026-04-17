@@ -1,0 +1,52 @@
+import { ConverterConfig } from '@/lib/types'
+
+const toPa: Record<string, number> = {
+  Pa:    1,
+  kPa:   1000,
+  bar:   100000,
+  psi:   6894.76,
+  atm:   101325,
+  mmHg:  133.322,
+}
+
+export const pressureConfig: ConverterConfig = {
+  slug: 'pressure-converter',
+  category: 'pressure',
+  nameEn: 'Pressure Converter',
+  nameFr: 'Convertisseur de Pression',
+  descriptionEn: 'Convert between pascals, bar, psi, atmospheres, and more.',
+  descriptionFr: 'Convertissez entre pascals, bar, psi, atmosphères et plus.',
+  units: [
+    { code: 'Pa',   labelEn: 'Pascal',      labelFr: 'Pascal' },
+    { code: 'kPa',  labelEn: 'Kilopascal',  labelFr: 'Kilopascal' },
+    { code: 'bar',  labelEn: 'Bar',         labelFr: 'Bar' },
+    { code: 'psi',  labelEn: 'PSI',         labelFr: 'PSI' },
+    { code: 'atm',  labelEn: 'Atmosphere',  labelFr: 'Atmosphère' },
+    { code: 'mmHg', labelEn: 'mmHg (Torr)', labelFr: 'mmHg (Torr)' },
+  ],
+  defaultFrom: 'bar',
+  defaultTo: 'psi',
+  convert: (value, from, to) => value * toPa[from] / toPa[to],
+  popularLinks: [
+    { fromCode: 'bar',  toCode: 'psi',  labelEn: 'bar to psi',     labelFr: 'bar en psi' },
+    { fromCode: 'psi',  toCode: 'bar',  labelEn: 'psi to bar',     labelFr: 'psi en bar' },
+    { fromCode: 'atm',  toCode: 'Pa',   labelEn: 'atm to pascal',  labelFr: 'atm en pascal' },
+    { fromCode: 'Pa',   toCode: 'atm',  labelEn: 'pascal to atm',  labelFr: 'pascal en atm' },
+    { fromCode: 'kPa',  toCode: 'psi',  labelEn: 'kPa to psi',     labelFr: 'kPa en psi' },
+    { fromCode: 'psi',  toCode: 'kPa',  labelEn: 'psi to kPa',     labelFr: 'psi en kPa' },
+    { fromCode: 'bar',  toCode: 'Pa',   labelEn: 'bar to pascal',  labelFr: 'bar en pascal' },
+    { fromCode: 'Pa',   toCode: 'bar',  labelEn: 'pascal to bar',  labelFr: 'pascal en bar' },
+    { fromCode: 'atm',  toCode: 'bar',  labelEn: 'atm to bar',     labelFr: 'atm en bar' },
+    { fromCode: 'bar',  toCode: 'atm',  labelEn: 'bar to atm',     labelFr: 'bar en atm' },
+    { fromCode: 'mmHg', toCode: 'Pa',   labelEn: 'mmHg to pascal', labelFr: 'mmHg en pascal' },
+    { fromCode: 'Pa',   toCode: 'mmHg', labelEn: 'pascal to mmHg', labelFr: 'pascal en mmHg' },
+    { fromCode: 'psi',  toCode: 'Pa',   labelEn: 'psi to pascal',  labelFr: 'psi en pascal' },
+    { fromCode: 'Pa',   toCode: 'psi',  labelEn: 'pascal to psi',  labelFr: 'pascal en psi' },
+    { fromCode: 'atm',  toCode: 'psi',  labelEn: 'atm to psi',     labelFr: 'atm en psi' },
+    { fromCode: 'psi',  toCode: 'atm',  labelEn: 'psi to atm',     labelFr: 'psi en atm' },
+    { fromCode: 'kPa',  toCode: 'bar',  labelEn: 'kPa to bar',     labelFr: 'kPa en bar' },
+    { fromCode: 'bar',  toCode: 'kPa',  labelEn: 'bar to kPa',     labelFr: 'bar en kPa' },
+    { fromCode: 'mmHg', toCode: 'atm',  labelEn: 'mmHg to atm',    labelFr: 'mmHg en atm' },
+    { fromCode: 'atm',  toCode: 'mmHg', labelEn: 'atm to mmHg',    labelFr: 'atm en mmHg' },
+  ],
+}

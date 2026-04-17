@@ -1,0 +1,52 @@
+import { ConverterConfig } from '@/lib/types'
+
+const toLiters: Record<string, number> = {
+  L:    1,
+  mL:   0.001,
+  gal:  3.785411784,
+  floz: 0.0295735,
+  cup:  0.2365882365,
+  m3:   1000,
+}
+
+export const volumeConfig: ConverterConfig = {
+  slug: 'volume-converter',
+  category: 'volume',
+  nameEn: 'Volume Converter',
+  nameFr: 'Convertisseur de Volume',
+  descriptionEn: 'Convert between liters, gallons, milliliters, cups, and more.',
+  descriptionFr: 'Convertissez entre litres, gallons, millilitres, tasses et plus.',
+  units: [
+    { code: 'L',    labelEn: 'Liter',            labelFr: 'Litre' },
+    { code: 'mL',   labelEn: 'Milliliter',       labelFr: 'Millilitre' },
+    { code: 'gal',  labelEn: 'Gallon (US)',       labelFr: 'Gallon (US)' },
+    { code: 'floz', labelEn: 'Fluid Ounce (US)', labelFr: 'Once Liquide (US)' },
+    { code: 'cup',  labelEn: 'Cup (US)',          labelFr: 'Tasse (US)' },
+    { code: 'm3',   labelEn: 'Cubic Meter',       labelFr: 'Mètre Cube' },
+  ],
+  defaultFrom: 'L',
+  defaultTo: 'gal',
+  convert: (value, from, to) => value * toLiters[from] / toLiters[to],
+  popularLinks: [
+    { fromCode: 'L',    toCode: 'gal',  labelEn: 'liters to gallons',      labelFr: 'litres en gallons' },
+    { fromCode: 'gal',  toCode: 'L',    labelEn: 'gallons to liters',      labelFr: 'gallons en litres' },
+    { fromCode: 'mL',   toCode: 'cup',  labelEn: 'mL to cups',             labelFr: 'mL en tasses' },
+    { fromCode: 'cup',  toCode: 'mL',   labelEn: 'cups to mL',             labelFr: 'tasses en mL' },
+    { fromCode: 'L',    toCode: 'mL',   labelEn: 'liters to mL',           labelFr: 'litres en mL' },
+    { fromCode: 'mL',   toCode: 'L',    labelEn: 'mL to liters',           labelFr: 'mL en litres' },
+    { fromCode: 'gal',  toCode: 'floz', labelEn: 'gallons to fluid oz',    labelFr: 'gallons en onces liquides' },
+    { fromCode: 'floz', toCode: 'mL',   labelEn: 'fluid oz to mL',         labelFr: 'onces liquides en mL' },
+    { fromCode: 'mL',   toCode: 'floz', labelEn: 'mL to fluid oz',         labelFr: 'mL en onces liquides' },
+    { fromCode: 'L',    toCode: 'floz', labelEn: 'liters to fluid oz',     labelFr: 'litres en onces liquides' },
+    { fromCode: 'cup',  toCode: 'floz', labelEn: 'cups to fluid oz',       labelFr: 'tasses en onces liquides' },
+    { fromCode: 'floz', toCode: 'cup',  labelEn: 'fluid oz to cups',       labelFr: 'onces liquides en tasses' },
+    { fromCode: 'm3',   toCode: 'L',    labelEn: 'cubic meters to liters', labelFr: 'mètres cubes en litres' },
+    { fromCode: 'L',    toCode: 'm3',   labelEn: 'liters to cubic meters', labelFr: 'litres en mètres cubes' },
+    { fromCode: 'gal',  toCode: 'cup',  labelEn: 'gallons to cups',        labelFr: 'gallons en tasses' },
+    { fromCode: 'cup',  toCode: 'gal',  labelEn: 'cups to gallons',        labelFr: 'tasses en gallons' },
+    { fromCode: 'mL',   toCode: 'gal',  labelEn: 'mL to gallons',          labelFr: 'mL en gallons' },
+    { fromCode: 'gal',  toCode: 'mL',   labelEn: 'gallons to mL',          labelFr: 'gallons en mL' },
+    { fromCode: 'L',    toCode: 'cup',  labelEn: 'liters to cups',         labelFr: 'litres en tasses' },
+    { fromCode: 'cup',  toCode: 'L',    labelEn: 'cups to liters',         labelFr: 'tasses en litres' },
+  ],
+}

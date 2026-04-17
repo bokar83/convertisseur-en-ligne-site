@@ -1,0 +1,52 @@
+import { ConverterConfig } from '@/lib/types'
+
+const toJoules: Record<string, number> = {
+  J:    1,
+  kJ:   1000,
+  cal:  4.184,
+  kcal: 4184,
+  kWh:  3_600_000,
+  BTU:  1055.06,
+}
+
+export const energyConfig: ConverterConfig = {
+  slug: 'energy-converter',
+  category: 'energy',
+  nameEn: 'Energy Converter',
+  nameFr: "Convertisseur d'Énergie",
+  descriptionEn: 'Convert between joules, kilojoules, calories, kilocalories, kWh, and BTU.',
+  descriptionFr: 'Convertissez entre joules, kilojoules, calories, kilocalories, kWh et BTU.',
+  units: [
+    { code: 'J',    labelEn: 'Joule',       labelFr: 'Joule' },
+    { code: 'kJ',   labelEn: 'Kilojoule',   labelFr: 'Kilojoule' },
+    { code: 'cal',  labelEn: 'Calorie',     labelFr: 'Calorie' },
+    { code: 'kcal', labelEn: 'Kilocalorie', labelFr: 'Kilocalorie' },
+    { code: 'kWh',  labelEn: 'kWh',         labelFr: 'kWh' },
+    { code: 'BTU',  labelEn: 'BTU',         labelFr: 'BTU' },
+  ],
+  defaultFrom: 'kcal',
+  defaultTo: 'kJ',
+  convert: (value, from, to) => value * toJoules[from] / toJoules[to],
+  popularLinks: [
+    { fromCode: 'kcal', toCode: 'kJ',   labelEn: 'kcal to kJ',     labelFr: 'kcal en kJ' },
+    { fromCode: 'kJ',   toCode: 'kcal', labelEn: 'kJ to kcal',     labelFr: 'kJ en kcal' },
+    { fromCode: 'kWh',  toCode: 'kJ',   labelEn: 'kWh to kJ',      labelFr: 'kWh en kJ' },
+    { fromCode: 'kJ',   toCode: 'kWh',  labelEn: 'kJ to kWh',      labelFr: 'kJ en kWh' },
+    { fromCode: 'BTU',  toCode: 'kJ',   labelEn: 'BTU to kJ',      labelFr: 'BTU en kJ' },
+    { fromCode: 'kJ',   toCode: 'BTU',  labelEn: 'kJ to BTU',      labelFr: 'kJ en BTU' },
+    { fromCode: 'cal',  toCode: 'J',    labelEn: 'cal to joules',  labelFr: 'cal en joules' },
+    { fromCode: 'J',    toCode: 'cal',  labelEn: 'joules to cal',  labelFr: 'joules en cal' },
+    { fromCode: 'kcal', toCode: 'J',    labelEn: 'kcal to joules', labelFr: 'kcal en joules' },
+    { fromCode: 'J',    toCode: 'kcal', labelEn: 'joules to kcal', labelFr: 'joules en kcal' },
+    { fromCode: 'kWh',  toCode: 'BTU',  labelEn: 'kWh to BTU',     labelFr: 'kWh en BTU' },
+    { fromCode: 'BTU',  toCode: 'kWh',  labelEn: 'BTU to kWh',     labelFr: 'BTU en kWh' },
+    { fromCode: 'kJ',   toCode: 'J',    labelEn: 'kJ to joules',   labelFr: 'kJ en joules' },
+    { fromCode: 'J',    toCode: 'kJ',   labelEn: 'joules to kJ',   labelFr: 'joules en kJ' },
+    { fromCode: 'kcal', toCode: 'BTU',  labelEn: 'kcal to BTU',    labelFr: 'kcal en BTU' },
+    { fromCode: 'BTU',  toCode: 'kcal', labelEn: 'BTU to kcal',    labelFr: 'BTU en kcal' },
+    { fromCode: 'kWh',  toCode: 'J',    labelEn: 'kWh to joules',  labelFr: 'kWh en joules' },
+    { fromCode: 'J',    toCode: 'kWh',  labelEn: 'joules to kWh',  labelFr: 'joules en kWh' },
+    { fromCode: 'cal',  toCode: 'kJ',   labelEn: 'cal to kJ',      labelFr: 'cal en kJ' },
+    { fromCode: 'kJ',   toCode: 'cal',  labelEn: 'kJ to cal',      labelFr: 'kJ en cal' },
+  ],
+}
